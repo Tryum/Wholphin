@@ -241,12 +241,12 @@ class ServerRepository
             }
         }
 
-        suspend fun switchServerOrUser() {
+        suspend fun switchServerOrUser(server: JellyfinServer? = null) {
             userPreferencesDataStore.updateData {
                 it
                     .toBuilder()
                     .apply {
-                        currentServerId = ""
+                        currentServerId = server?.id?.toServerString() ?: ""
                         currentUserId = ""
                     }.build()
             }
