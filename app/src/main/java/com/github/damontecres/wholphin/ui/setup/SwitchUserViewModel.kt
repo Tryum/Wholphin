@@ -79,7 +79,7 @@ class SwitchUserViewModel
 
         fun init() {
             viewModelScope.launch(Dispatchers.Main + ExceptionHandler()) {
-                serverRepository.switchServerOrUser()
+                serverRepository.switchServerOrUser(server)
             }
             quickConnectJob?.cancel()
             viewModelScope.launchIO {
