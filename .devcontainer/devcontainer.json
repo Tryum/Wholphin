@@ -1,0 +1,46 @@
+{
+    "name": "Wholphin",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/python:1": {
+            "version": "3.14",
+            "installTools": false
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {}
+    },
+    "containerEnv": {
+        "ANDROID_HOME": "/opt/android-sdk",
+        "ANDROID_SDK_ROOT": "/opt/android-sdk",
+        "GRADLE_OPTS": "-Dorg.gradle.jvmargs='-Xmx4g -XX:MaxMetaspaceSize=512m'"
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "fwcd.kotlin",
+                "vscjava.vscode-gradle",
+                "vscjava.vscode-java-pack",
+                "EditorConfig.EditorConfig",
+                "ms-python.python",
+                "redhat.vscode-yaml",
+                "zxh404.vscode-proto3"
+            ],
+            "settings": {
+                "java.configuration.runtimes": [
+                    {
+                        "name": "JavaSE-21",
+                        "path": "/usr/local/sdkman/candidates/java/current",
+                        "default": true
+                    }
+                ],
+                "files.eol": "\n"
+            }
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/post-create.sh",
+    "remoteUser": "vscode",
+    "mounts": [
+        "source=wholphin-gradle-cache,target=/home/vscode/.gradle,type=volume"
+    ]
+}
